@@ -1,0 +1,382 @@
+@font-face {
+    font-family: 'Orbitron';
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('./vendor/fonts/orbitron-latin.woff2') format('woff2');
+}
+
+:root {
+    --neon-cyan: #80dedf;
+    --neon-pink: #ed6b66;
+    --neon-purple: #a18bfa;
+    --neon-yellow: #f3bd72;
+    --neon-green: #85ddc0;
+    --dark-bg: #070e17;
+    --panel-bg: rgba(10, 22, 32, 0.8);
+    --ink-muted: #8097a5;
+    --line: rgba(161, 193, 209, 0.2);
+}
+
+body { font-family: 'Bahnschrift', 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+canvas { filter: none; }
+body::after {
+    background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(2, 8, 15, 0.5) 100%);
+    animation: none;
+    z-index: 8;
+}
+button { font-family: inherit; }
+
+#start-screen {
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 34px 5.4vw 27px;
+    background: linear-gradient(90deg, rgba(5, 12, 20, 0.96) 0%, rgba(5, 12, 20, 0.77) 32%, rgba(5, 12, 20, 0.05) 64%),
+        linear-gradient(0deg, rgba(4, 12, 20, 0.9), transparent 24%, transparent 80%, rgba(4, 12, 20, 0.7));
+}
+#start-screen::before { display: none; }
+.menu-header, .menu-footer { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand-mark { width: 37px; height: 37px; border: 1px solid var(--neon-cyan); display: grid; place-items: center; color: var(--neon-cyan); font-size: 21px; transform: rotate(45deg); }
+.brand-mark span { transform: rotate(-45deg); }
+.brand-name { font-size: 12px; letter-spacing: 3px; font-weight: 600; }
+.brand-sub { margin-top: 6px; color: var(--ink-muted); font-size: 9px; letter-spacing: 2.5px; }
+.connection { font-size: 10px; color: #9bb2bf; letter-spacing: 2px; display: flex; align-items: center; gap: 9px; }
+.status-dot { width: 5px; height: 5px; background: var(--neon-cyan); border-radius: 50%; box-shadow: 0 0 8px var(--neon-cyan); }
+.menu-copy { width: min(560px, 47%); position: relative; z-index: 1; margin-top: -8px; }
+.eyebrow { color: var(--neon-yellow); font-size: 10px; letter-spacing: 4px; display: flex; gap: 13px; align-items: center; margin-bottom: 23px; }
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--neon-yellow); }
+.game-title {
+    font-family: 'Orbitron', 'Bahnschrift', sans-serif;
+    font-size: clamp(44px, 5.4vw, 82px);
+    font-weight: 900; line-height: 1.08; letter-spacing: -2px;
+    background: none; -webkit-text-fill-color: #e7eef0; color: #e7eef0;
+    filter: none; animation: none; margin: 0;
+}
+.game-title span { display: block; color: var(--neon-yellow); -webkit-text-fill-color: var(--neon-yellow); }
+.game-subtitle { color: #b9c9d0; font-size: 18px; letter-spacing: 8px; margin: 20px 0 25px; text-shadow: none; }
+.menu-description { color: #869ba8; font-size: 13px; line-height: 1.95; max-width: 380px; letter-spacing: 1px; }
+.mission-strip { display: flex; gap: 28px; margin: 30px 0 26px; }
+.mission-strip div { border-left: 1px solid var(--line); padding-left: 12px; }
+.mission-strip small { display: block; color: #678391; font-size: 9px; letter-spacing: 2px; margin-bottom: 7px; }
+.mission-strip strong { color: #c7d5dc; font-size: 12px; letter-spacing: 2px; font-weight: 500; }
+.start-btn {
+    width: 292px; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;
+    color: #18212a; background: var(--neon-yellow); font-size: 17px; border: 0; border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 77%, 95% 100%, 0 100%);
+    text-shadow: none; box-shadow: none; letter-spacing: 4px; font-weight: 700;
+}
+.start-btn::before { display: none; }
+.start-btn:hover { transform: translateX(4px); background: #ffcd87; box-shadow: none; }
+.start-btn:disabled { opacity: 0.5; cursor: wait; }
+.start-btn span:last-child { font-size: 23px; font-weight: 400; }
+.launch-note { color: #617e8d; font-size: 9px; letter-spacing: 3px; margin-top: 12px; }
+.model-label { position: absolute; right: 7%; top: 25%; text-align: right; color: #d8e6e9; pointer-events: none; }
+.model-label small { display: block; color: #72909e; font-size: 9px; letter-spacing: 3px; margin-bottom: 10px; }
+.model-label strong { font-size: 15px; letter-spacing: 5px; font-weight: 500; }
+.model-label::after { content: ''; display: block; width: 95px; height: 1px; background: var(--line); margin: 16px 0 0 auto; }
+.model-caption { position: absolute; right: 12%; bottom: 20%; font-size: 9px; letter-spacing: 3px; color: #83a2ae; }
+.model-caption b { font-size: 12px; color: var(--neon-cyan); margin-right: 13px; }
+.controls-panel { border: 0; padding: 0; margin: 0; background: none; border-radius: 0; backdrop-filter: none; gap: 22px; }
+.control-item { font-size: 10px; color: #829aa7; gap: 9px; }
+.key { padding: 5px 7px; font-size: 10px; color: #becdd3; background: rgba(151, 181, 197, 0.05); border: 1px solid var(--line); border-radius: 2px; box-shadow: none; }
+.menu-footer { border-top: 1px solid var(--line); padding-top: 20px; }
+.quality-btn { border: 0; background: none; color: #7e9aa8; font-size: 10px; letter-spacing: 2px; cursor: pointer; padding: 10px 0; }
+.quality-btn b { color: var(--neon-cyan); font-weight: 400; margin-left: 10px; }
+
+#ui-layer { padding: 26px 30px; display: none; }
+body[data-state="playing"] #ui-layer, body[data-state="paused"] #ui-layer, body[data-state="upgrade"] #ui-layer { display: flex; }
+.hud-left { gap: 7px; width: 230px; }
+.hud-kicker { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 2px; color: #95aebb; margin-bottom: 6px; }
+.hud-kicker b { font-weight: 400; color: var(--neon-cyan); }
+.bar-container { border-width: 1px; border-radius: 0; background: rgba(10, 20, 30, 0.8); box-shadow: none; }
+.bar-container::before { background: repeating-linear-gradient(90deg, transparent 0, transparent 21px, rgba(3, 10, 17, 0.5) 21px, rgba(3, 10, 17, 0.5) 23px); }
+#hp-bar { width: 230px; height: 12px; padding: 2px; border-color: rgba(237, 107, 102, 0.4); box-shadow: none; overflow: visible; }
+#hp-bar::before { display: none; }
+/* 5 格装甲：每格独立填充，掉血按格消耗 */
+.hp-segs { display: flex; gap: 3px; height: 100%; width: 100%; }
+.hp-seg { position: relative; flex: 1; background: rgba(48, 18, 24, 0.85); overflow: hidden; }
+.hp-seg > b { position: absolute; inset: 0; background: linear-gradient(180deg, #f0857c, #b44445); transform-origin: left center; transition: transform 0.22s ease-out; }
+.hp-seg.low > b { background: linear-gradient(180deg, #ffb36b, #d4562f); }
+.hp-seg.empty > b { background: none; }
+#xp-bar { width: 208px; height: 8px; border: 1px solid rgba(109, 230, 237, 0.24); box-shadow: none; margin-top: 0; background: rgba(8, 18, 27, 0.85); }
+#xp-fill { background: linear-gradient(90deg, #2d7f8c, #6de6ed); box-shadow: 0 0 10px rgba(109, 230, 237, 0.5); animation: none; }
+.xp-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+.xp-tag { font-size: 8px; letter-spacing: 1.5px; color: #6f8b99; }
+.xp-gain { position: fixed; transform: translate(-50%, -50%); font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #8ff4fa; text-shadow: 0 0 6px rgba(4, 12, 20, 0.95), 0 0 14px rgba(109, 230, 237, 0.9); pointer-events: none; animation: xpRise 0.8s ease-out forwards; z-index: 13; }
+@keyframes xpRise {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+    30% { opacity: 1; }
+    to { opacity: 0; transform: translate(-50%, -180%) scale(1); }
+}
+.stat-text { margin-top: 5px; font-size: 10px; color: #8298a6; letter-spacing: 1px; }
+.stat-value { text-shadow: none; font-weight: 500; color: #dae6eb; }
+.weapon-panel { margin-top: 8px; padding: 10px 0 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; backdrop-filter: none; box-shadow: none; }
+.weapon-name { font-size: 12px; letter-spacing: 2px; color: #d6e3e9; text-shadow: none; margin-bottom: 6px; }
+.weapon-stats { font-size: 9px; color: #829ba9; }
+.weapon-stat-icon { font-size: 9px; color: var(--neon-yellow); }
+.skills-container { position: fixed; left: 30px; bottom: 30px; margin: 0; gap: 8px; pointer-events: auto; }
+.skill-icon { width: 61px; height: 62px; border: 1px solid var(--line); border-radius: 2px; background: rgba(8, 20, 30, 0.84); box-shadow: none; flex-direction: column; gap: 6px; color: #cce5e9; padding-bottom: 9px; }
+.skill-icon svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.3; }
+.skill-label { font-size: 8px; color: #879eaa; letter-spacing: 1px; }
+.skill-icon::before { top: auto; bottom: -8px; right: 5px; width: 15px; height: 15px; font-size: 8px; border: 1px solid var(--line); border-radius: 2px; color: #abc3ce; background: #152936; z-index: 3; }
+.skill-icon.active { animation: none; box-shadow: inset 0 0 18px rgba(128, 222, 223, 0.13); }
+.skill-icon:hover { transform: translateY(-2px); box-shadow: none; }
+.skill-cooldown { border-radius: 0; background: rgba(4, 10, 17, 0.78); pointer-events: none; }
+.wave-panel { padding: 0 0 0 18px; background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; backdrop-filter: none; }
+.wave-overline { color: #7f9aa8; font-size: 9px; letter-spacing: 3px; margin-bottom: 9px; }
+.wave-info { color: #e0e9ed; font-size: 22px; letter-spacing: 3px; text-shadow: none; font-weight: 400; }
+.wave-info span { color: var(--neon-yellow); }
+.enemy-count { font-size: 10px; margin-top: 8px; color: #89a0ad; letter-spacing: 1px; }
+.battle-location { position: fixed; right: 30px; bottom: 32px; text-align: right; color: #6b8998; font-size: 9px; letter-spacing: 3px; line-height: 2; }
+.battle-location b { font-weight: 400; color: #afc4ce; }
+#boss-bar-container { top: 24px; width: min(46vw, 640px); z-index: 11; }
+.boss-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 9px; }
+#boss-name { font-size: 12px; letter-spacing: 4px; text-shadow: none; margin-bottom: 0; color: #dfe9ee; }
+#boss-name-short { display: none; }
+#boss-hp-text { font-size: 10px; letter-spacing: 2px; color: #9fb4c0; font-variant-numeric: tabular-nums; }
+#boss-bar { height: 22px; border-width: 1px; border-radius: 0; box-shadow: 0 0 24px rgba(232, 121, 129, 0.3), inset 0 0 14px rgba(0, 0, 0, 0.65); background: rgba(6, 12, 20, 0.88); }
+#boss-fill { background: linear-gradient(90deg, #8d3c53, #e87981 48%, #f5b992); animation: none; box-shadow: 0 0 20px rgba(232, 121, 129, 0.6); transition: width 0.16s linear; }
+#boss-segments { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 30px, rgba(4, 9, 15, 0.7) 30px 32px); pointer-events: none; }
+#fps-counter { font-size: 9px; bottom: 10px; right: 30px; color: #557587; background: none; padding: 0; z-index: 12; }
+
+#pause-menu, #game-over {
+    background: radial-gradient(ellipse at 50% 40%, rgba(16, 36, 51, 0.83), rgba(3, 10, 18, 0.95));
+    backdrop-filter: blur(12px);
+}
+.overlay-kicker { font-size: 10px; letter-spacing: 5px; color: #7d9ba9; margin-bottom: 20px; }
+#pause-menu h2, #game-over h1 { font-size: clamp(34px, 5vw, 60px); letter-spacing: 8px; color: #deeaee; animation: none; text-shadow: none; margin-bottom: 28px; }
+#game-over h1 { color: #ee8b81; }
+.pause-btn, .restart-btn { font-size: 15px; border: 1px solid var(--line); border-radius: 0; padding: 16px 48px; letter-spacing: 3px; box-shadow: none; text-shadow: none; margin: 8px; }
+.pause-btn:hover, .restart-btn:hover { transform: translateY(-2px); box-shadow: none; }
+.final-stats { padding: 22px 36px; margin-bottom: 25px; border: 1px solid var(--line); border-radius: 0; background: rgba(17, 36, 49, 0.5); }
+.final-stats div { font-size: 13px; letter-spacing: 2px; margin: 14px 0; }
+.final-stats span { font-size: 22px; margin-left: 20px; }
+.notification { top: 115px; font-size: 12px; padding: 12px 24px; letter-spacing: 2px; border: 1px solid rgba(128, 222, 223, 0.25); border-left: 2px solid var(--neon-cyan); border-radius: 0; box-shadow: none; text-shadow: none; background: rgba(9, 25, 37, 0.9); }
+.damage-number { font-size: 13px; color: #bfdee6; text-shadow: 0 2px 3px #000; z-index: 9; }
+.damage-number.crit { font-size: 22px; }
+.combo-display { left: auto; right: 30px; top: 160px; font-size: 26px; text-shadow: none; animation: comboReadout 1s forwards; }
+@keyframes comboReadout { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-8px); } }
+
+@media (min-width: 1600px) { .menu-copy { margin-left: 3vw; } .menu-description { font-size: 15px; } .mission-strip { margin-top: 38px; } }
+@media (max-height: 720px) and (min-width: 760px) {
+    #start-screen { padding-top: 22px; padding-bottom: 16px; }
+    .game-title { font-size: 52px; }
+    .eyebrow { margin-bottom: 15px; }
+    .game-subtitle { margin: 12px 0; font-size: 15px; }
+    .mission-strip { margin: 19px 0; }
+    .menu-footer { padding-top: 12px; }
+}
+@media (max-width: 759px) {
+    #start-screen { padding: 23px 24px 19px; background: linear-gradient(0deg, rgba(5, 12, 20, 0.98) 0%, rgba(5, 12, 20, 0.93) 41%, rgba(5, 12, 20, 0.06) 74%, rgba(5, 12, 20, 0.75)); }
+    .brand-name { font-size: 9px; letter-spacing: 2px; }
+    .brand-sub { font-size: 7px; letter-spacing: 1px; }
+    .brand-mark { width: 28px; height: 28px; font-size: 15px; }
+    .connection { font-size: 8px; letter-spacing: 1px; }
+    .connection .connection-text { display: none; }
+    .menu-copy { width: 100%; margin-top: auto; margin-bottom: 27px; }
+    .eyebrow { font-size: 8px; letter-spacing: 3px; margin-bottom: 14px; }
+    .game-title { font-size: clamp(35px, 10vw, 53px); letter-spacing: -1px; }
+    .game-title span { display: inline; }
+    .game-title span::before { content: ' '; }
+    .game-subtitle { font-size: 13px; letter-spacing: 5px; margin: 11px 0; }
+    .menu-description { font-size: 11px; max-width: 330px; line-height: 1.8; }
+    .mission-strip { gap: 22px; margin: 20px 0; }
+    .mission-strip strong { font-size: 10px; }
+    .mission-strip small { font-size: 7px; }
+    .start-btn { width: 100%; padding: 16px 20px; font-size: 15px; }
+    .launch-note { font-size: 7px; }
+    .model-label { top: 14%; right: 24px; }
+    .model-label strong { font-size: 10px; letter-spacing: 3px; }
+    .model-label small { font-size: 7px; letter-spacing: 2px; }
+    .model-caption { display: none; }
+    .menu-footer { gap: 8px; padding-top: 12px; }
+    .controls-panel { gap: 10px; }
+    .control-item { font-size: 8px; gap: 5px; }
+    .control-item.desktop-only { display: none; }
+    .key { font-size: 8px; padding: 4px; }
+    .quality-btn { font-size: 8px; letter-spacing: 0; white-space: nowrap; }
+    .quality-btn b { margin-left: 5px; }
+    #ui-layer { padding: 18px 16px; }
+    .hud-left { width: 150px; }
+    #hp-bar { width: 150px; }
+    #xp-bar { width: 128px; }
+    .hud-kicker { font-size: 7px; letter-spacing: 1px; }
+    .stat-text, .weapon-stats { font-size: 8px; }
+    .weapon-name { font-size: 10px; }
+    .wave-info { font-size: 16px; letter-spacing: 2px; }
+    .wave-overline { font-size: 7px; letter-spacing: 1px; }
+    .enemy-count { font-size: 8px; }
+    .skills-container { left: 16px; bottom: max(24px, env(safe-area-inset-bottom)); }
+    .skill-icon { width: 49px; height: 54px; }
+    .skill-label { font-size: 7px; }
+    .battle-location { right: 16px; bottom: 25px; font-size: 7px; letter-spacing: 1px; }
+    #fps-counter { right: 16px; font-size: 7px; }
+    #boss-bar-container { top: 120px; width: 66vw; }
+    #boss-name { font-size: 9px; letter-spacing: 2px; }
+    .notification { top: 145px; max-width: 85%; white-space: nowrap; font-size: 10px; padding: 10px 16px; }
+    .combo-display { right: 16px; top: 190px; font-size: 20px; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+    .menu-description { display: none; }
+    .menu-copy { margin-bottom: 18px; }
+    .mission-strip { margin: 15px 0; }
+    .game-title { font-size: 33px; }
+}
+@media (min-width: 760px) and (max-height: 540px) {
+    #start-screen { padding: 16px 5vw 12px; }
+    .menu-copy { margin: 10px 0; }
+    .eyebrow { margin-bottom: 9px; font-size: 8px; }
+    .game-title { font-size: 36px; }
+    .game-subtitle { font-size: 11px; margin: 9px 0; }
+    .menu-description { display: none; }
+    .mission-strip { margin: 12px 0; }
+    .mission-strip small { font-size: 7px; margin-bottom: 4px; }
+    .mission-strip strong { font-size: 9px; }
+    .start-btn { padding: 10px 18px; font-size: 13px; width: 250px; }
+    .launch-note { margin-top: 7px; font-size: 7px; }
+    .model-label { top: 21%; }
+    .model-caption { bottom: 21%; font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ==========================================================
+   H5 自适应补充
+   仅调整尺寸 / 安全区 / 触屏体验，不改动游戏逻辑与视觉风格
+   ========================================================== */
+
+html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    height: 100%;
+    height: 100dvh;
+    min-height: 100%;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+canvas { touch-action: none; }
+
+/* 刘海屏 / 手势条安全区（iOS Safari、全面屏 Android） */
+@supports (padding: env(safe-area-inset-top)) {
+    #ui-layer {
+        padding-top: max(26px, env(safe-area-inset-top));
+        padding-right: max(30px, env(safe-area-inset-right));
+        padding-bottom: max(26px, env(safe-area-inset-bottom));
+        padding-left: max(30px, env(safe-area-inset-left));
+    }
+    .skills-container {
+        left: max(30px, env(safe-area-inset-left));
+        bottom: max(30px, env(safe-area-inset-bottom));
+    }
+    .battle-location {
+        right: max(30px, env(safe-area-inset-right));
+        bottom: max(32px, env(safe-area-inset-bottom));
+    }
+    #fps-counter { right: max(30px, env(safe-area-inset-right)); }
+    #start-screen {
+        padding-left: max(5.4vw, env(safe-area-inset-left));
+        padding-right: max(5.4vw, env(safe-area-inset-right));
+        padding-bottom: max(27px, env(safe-area-inset-bottom));
+    }
+}
+
+@media (max-width: 759px) and (orientation: portrait) {
+    /* 竖屏顶部 HUD 已被占满，BOSS 血条下移到战机信息之下 */
+    #boss-bar-container { top: 154px; width: min(92vw, 460px); }
+    .boss-head { margin-bottom: 5px; }
+    #boss-name { display: none; }
+    #boss-name-short { display: inline; font-size: 9px; letter-spacing: 2px; color: #dfe9ee; }
+    #boss-hp-text { font-size: 8px; letter-spacing: 1px; }
+    #boss-bar { height: 16px; }
+}
+
+@media (max-width: 759px) {
+    @supports (padding: env(safe-area-inset-top)) {
+        #ui-layer {
+            padding-top: max(18px, env(safe-area-inset-top));
+            padding-right: max(16px, env(safe-area-inset-right));
+            padding-bottom: max(18px, env(safe-area-inset-bottom));
+            padding-left: max(16px, env(safe-area-inset-left));
+        }
+        .skills-container {
+            left: max(16px, env(safe-area-inset-left));
+            bottom: max(24px, env(safe-area-inset-bottom));
+        }
+        .battle-location {
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(25px, env(safe-area-inset-bottom));
+        }
+        #fps-counter { right: max(16px, env(safe-area-inset-right)); }
+        #start-screen {
+            padding-left: max(24px, env(safe-area-inset-left));
+            padding-right: max(24px, env(safe-area-inset-right));
+            padding-bottom: max(19px, env(safe-area-inset-bottom));
+        }
+    }
+}
+
+/* 横屏手机：压紧 HUD 与技能键，把画面留给战场 */
+@media (max-height: 480px) and (orientation: landscape) {
+    #ui-layer { padding-top: 14px; padding-bottom: 14px; }
+    .hud-left { width: 200px; }
+    #hp-bar { width: 200px; }
+    #xp-bar { width: 178px; }
+    .weapon-panel { margin-top: 4px; padding-top: 6px; }
+    .skills-container { bottom: max(14px, env(safe-area-inset-bottom)); gap: 6px; }
+    .skill-icon { width: 52px; height: 54px; gap: 4px; padding-bottom: 7px; }
+    .skill-icon svg { width: 19px; height: 19px; }
+    .skill-label { font-size: 7px; }
+    .battle-location { bottom: max(16px, env(safe-area-inset-bottom)); line-height: 1.7; }
+    #boss-bar-container { top: 14px; width: min(42vw, 360px); }
+    #boss-name { display: none; }
+    #boss-name-short { display: inline; font-size: 8px; letter-spacing: 2px; color: #dfe9ee; }
+    .boss-head { gap: 6px; margin-bottom: 4px; }
+    #boss-hp-text { font-size: 7px; letter-spacing: 0; }
+    #boss-bar { height: 15px; }
+}
+
+/* 矮屏（横屏手机 / 小窗口）：弹层与 HUD 压缩 */
+@media (max-height: 620px) {
+    .overlay-kicker { margin-bottom: 10px; }
+
+    #pause-menu, #game-over { padding: 16px; overflow-y: auto; }
+    #pause-menu h2, #game-over h1 { margin-bottom: 14px; }
+    .pause-btn, .restart-btn { padding: 11px 30px; font-size: 13px; margin: 5px; }
+    .final-stats { padding: 12px 22px; margin-bottom: 12px; }
+    .final-stats div { font-size: 11px; margin: 7px 0; }
+    .final-stats span { font-size: 17px; }
+}
+
+/* 小尺寸横屏（如 667×375）：出击文案改左栏，机体在右侧展示 */
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 900px) {
+    #start-screen {
+        padding: 12px 20px max(10px, env(safe-area-inset-bottom));
+        background: linear-gradient(90deg, rgba(5, 12, 20, 0.97) 0%, rgba(5, 12, 20, 0.9) 44%, rgba(5, 12, 20, 0.12) 72%, rgba(5, 12, 20, 0.55) 100%),
+            linear-gradient(0deg, rgba(5, 12, 20, 0.9), transparent 40%);
+    }
+    .menu-copy { width: min(56%, 340px); margin: 4px 0 auto; }
+    .eyebrow { font-size: 7px; letter-spacing: 2px; margin-bottom: 8px; }
+    .game-title { font-size: clamp(24px, 8.2vh, 34px); letter-spacing: -0.5px; }
+    .game-subtitle { font-size: 10px; letter-spacing: 4px; margin: 6px 0 8px; }
+    .menu-description { display: none; }
+    .mission-strip { gap: 14px; margin: 8px 0 10px; }
+    .mission-strip small { font-size: 6px; margin-bottom: 3px; }
+    .mission-strip strong { font-size: 8px; }
+    .start-btn { width: 100%; max-width: 240px; padding: 10px 16px; font-size: 13px; letter-spacing: 2px; }
+    .launch-note { font-size: 7px; margin-top: 6px; letter-spacing: 2px; }
+    .model-label { display: none; }
+    .model-caption { display: none; }
+    .menu-footer { padding-top: 8px; }
+    .controls-panel { gap: 9px; }
+    .control-item { font-size: 7px; gap: 4px; }
+    .key { font-size: 7px; padding: 3px 5px; }
+    .quality-btn { font-size: 7px; }
+}
